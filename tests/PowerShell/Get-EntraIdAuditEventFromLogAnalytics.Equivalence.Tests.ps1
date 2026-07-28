@@ -213,7 +213,6 @@ BeforeAll {
         #   | summarize arg_min(TimeGenerated, Category, PrincipalType,
         #                       PrincipalUPN, AppId, RecordId)
         #       by PrincipalKey, OperationName, CorrelationId
-        #   | project-rename TimeGenerated = min_TimeGenerated
         #   | project TimeGenerated, OperationName, Category, PrincipalKey, ...
         #   | union (src | where isempty(CorrelationIdNormalized)
         #                | project TimeGenerated, OperationName, Category, ...)
